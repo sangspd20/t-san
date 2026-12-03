@@ -16,6 +16,8 @@ export const Separator = ({ className, ...props }: React.ComponentProps<"div">) 
 export const Skeleton = ({ className, ...props }: React.ComponentProps<"div">) => <div className={cn("animate-pulse rounded-md bg-surface-secondary", className)} {...props} />;
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
+export const DialogTitle = DialogPrimitive.Title;
+export const DialogDescription = DialogPrimitive.Description;
 export const DialogContent = ({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Content>) => <DialogPrimitive.Portal><DialogPrimitive.Overlay className="fixed inset-0 bg-foreground/20" /><DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-surface p-5 shadow-xl", className)} {...props} /></DialogPrimitive.Portal>;
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
