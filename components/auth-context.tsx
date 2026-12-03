@@ -30,6 +30,10 @@ function isMockUser(value: unknown): value is MockUser {
   return typeof candidate.id === "string" && typeof candidate.name === "string" && typeof candidate.email === "string" && typeof candidate.store === "string" && ["ADMIN", "MANAGER", "CASHIER", "BARISTA"].includes(candidate.role ?? "");
 }
 
+export function isManagementRole(role: UserRole) {
+  return role === "ADMIN" || role === "MANAGER";
+}
+
 function destinationFor(user: MockUser) {
   return user.role === "ADMIN" || user.role === "MANAGER" ? "/dashboard" : "/pos";
 }
