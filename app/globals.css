@@ -6,8 +6,6 @@
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-secondary: var(--surface-secondary);
-  --color-card: var(--surface);
-  --color-muted: var(--surface-secondary);
   --color-foreground: var(--foreground);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);

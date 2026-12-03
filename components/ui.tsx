@@ -7,7 +7,7 @@ import * as ToastPrimitive from "@radix-ui/react-toast";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50", { variants: { variant: { default: "bg-primary text-primary-foreground hover:bg-primary-hover", outline: "border bg-surface hover:bg-surface-secondary", ghost: "hover:bg-surface-secondary", destructive: "bg-danger text-primary-foreground hover:opacity-90" }, size: { default: "h-9 px-3", sm: "h-8 px-2.5 text-xs", lg: "h-10 px-4" } }, defaultVariants: { variant: "default", size: "default" } });
+const buttonVariants = cva("inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50", { variants: { variant: { default: "bg-primary text-primary-foreground hover:bg-primary-hover", outline: "border bg-surface hover:bg-surface-secondary", ghost: "hover:bg-surface-secondary" }, size: { default: "h-9 px-3", sm: "h-8 px-2.5 text-xs", lg: "h-10 px-4" } }, defaultVariants: { variant: "default", size: "default" } });
 export function Button({ className, variant, size, ...props }: React.ComponentProps<"button"> & VariantProps<typeof buttonVariants>) { return <button className={cn(buttonVariants({ variant, size, className }))} {...props} />; }
 export function Input({ className, ...props }: React.ComponentProps<"input">) { return <input className={cn("h-9 w-full rounded-md border bg-surface px-3 text-sm outline-none placeholder:text-muted-foreground focus:border-primary", className)} {...props} />; }
 export function Label({ className, ...props }: React.ComponentProps<"label">) { return <label className={cn("text-sm font-medium", className)} {...props} />; }
@@ -16,8 +16,6 @@ export const Separator = ({ className, ...props }: React.ComponentProps<"div">) 
 export const Skeleton = ({ className, ...props }: React.ComponentProps<"div">) => <div className={cn("animate-pulse rounded-md bg-surface-secondary", className)} {...props} />;
 export const Dialog = DialogPrimitive.Root;
 export const DialogTrigger = DialogPrimitive.Trigger;
-export const DialogTitle = DialogPrimitive.Title;
-export const DialogDescription = DialogPrimitive.Description;
 export const DialogContent = ({ className, ...props }: React.ComponentProps<typeof DialogPrimitive.Content>) => <DialogPrimitive.Portal><DialogPrimitive.Overlay className="fixed inset-0 bg-foreground/20" /><DialogPrimitive.Content className={cn("fixed left-1/2 top-1/2 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border bg-surface p-5 shadow-xl", className)} {...props} /></DialogPrimitive.Portal>;
 export const DropdownMenu = DropdownMenuPrimitive.Root;
 export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
